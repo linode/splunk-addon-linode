@@ -12,4 +12,8 @@ class AccountServiceTransfersHandler(BaseLinodeEventLogger):
 
     def fetch_data(self, after_date: datetime):
         result = self._get_paginated('/account/service-transfers')
-        return self._filter_new_events(result, after_date)
+        events = self._filter_new_events(result, after_date)
+        for event in events:
+            if event.get('token'):
+                event['token'] = '[REDACTED]'
+        return events
