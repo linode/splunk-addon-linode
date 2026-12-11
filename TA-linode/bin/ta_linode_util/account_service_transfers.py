@@ -5,9 +5,6 @@ from datetime import datetime
 from .linode_event_base import BaseLinodeEventLogger
 
 
-REDACTED_TOKEN = '[REDACTED]'
-
-
 class AccountServiceTransfersHandler(BaseLinodeEventLogger):
     """Handler for collecting Linode Account Logins"""
 
@@ -18,5 +15,5 @@ class AccountServiceTransfersHandler(BaseLinodeEventLogger):
         events = self._filter_new_events(result, after_date)
         for event in events:
             if event.get('token'):
-                event['token'] = REDACTED_TOKEN
+                event['token'] = '[REDACTED]'
         return events
