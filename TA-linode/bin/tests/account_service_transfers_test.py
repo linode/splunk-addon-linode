@@ -20,13 +20,13 @@ class TestAccountServiceTransfers(unittest.TestCase):
         collect_time = BaseLinodeEventLogger._parse_time('2016-01-01T00:01:01')
         events = handler.fetch_data(collect_time)
         assert len(events) == 2
-        assert events[0]['token'] == '123'
-        assert events[1]['token'] == '456'
+        assert events[0]['token'] == '[REDACTED]'
+        assert events[1]['token'] == '[REDACTED]'
 
         collect_time = BaseLinodeEventLogger._parse_time('2018-01-01T00:01:01')
         events = handler.fetch_data(collect_time)
         assert len(events) == 1
-        assert events[0]['token'] == '456'
+        assert events[0]['token'] == '[REDACTED]'
 
         collect_time = BaseLinodeEventLogger._parse_time('2020-01-01T00:01:01')
         events = handler.fetch_data(collect_time)
